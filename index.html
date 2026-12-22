@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yusuf Emre Taşcı | Dijital Kartvizit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top right, #0f172a, #020617 65%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .glow-ring {
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+  <!-- Ambient Glow -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="fixed bottom-0 right-0 w-[380px] h-[380px] bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- Main Card -->
+  <main class="relative w-full max-w-md glass rounded-3xl p-6 shadow-2xl overflow-hidden z-10">
+    <!-- Edit Toggle -->
+    <button id="openEditBtn" title="Düzenle" class="absolute top-4 right-4 p-2.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition border border-slate-700/70">
+      <i data-lucide="pencil" class="w-4 h-4"></i>
+    </button>
+
+    <!-- Header / Avatar -->
+    <div class="flex flex-col items-center text-center mt-2">
+      <div class="relative w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-sky-400 via-indigo-400 to-cyan-300 glow-ring">
+        <img id="avatarImg" src="profil.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Yusuf+Emre+Tasci&background=0f172a&color=38bdf8&size=256&bold=true'" alt="Yusuf Emre Taşcı" class="w-full h-full object-cover object-top rounded-full bg-slate-900" />
+      </div>
+
+      <h1 id="displayName" class="text-2xl font-extrabold tracking-tight mt-4 text-white">Yusuf Emre Taşcı</h1>
+      <p id="displayTitle" class="text-sm font-medium text-sky-400 mt-1">Elektrik-Elektronik Mühendisliği</p>
+      <p id="displayOrg" class="text-xs text-slate-400 mt-0.5">Alanya Alaaddin Keykubat Üniversitesi</p>
+    </div>
+
+    <!-- Primary Save Contact Button -->
+    <button id="saveVcfBtn" class="w-full mt-6 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/25 transition active:scale-[0.98]">
+      <i data-lucide="user-plus" class="w-4 h-4"></i>
+      Rehbere Ekle (.vcf)
+    </button>
+
+    <!-- Quick Action Icons -->
+    <div class="grid grid-cols-4 gap-2.5 mt-4">
+      <a id="quickCall" href="tel:+905526463844" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700/60 transition">
+        <i data-lucide="phone" class="w-4 h-4 text-sky-400"></i>
+        <span class="text-[11px] font-medium text-slate-300">Ara</span>
+      </a>
+      <button id="quickWa" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700/60 transition">
+        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span class="text-[11px] font-medium text-slate-300">WhatsApp</span>
+      </button>
+      <button id="openQrBtn" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700/60 transition">
+        <i data-lucide="qr-code" class="w-4 h-4 text-indigo-400"></i>
+        <span class="text-[11px] font-medium text-slate-300">QR Kod</span>
+      </button>
+      <button id="shareBtn" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700/60 transition">
+        <i data-lucide="share-2" class="w-4 h-4 text-purple-400"></i>
+        <span class="text-[11px] font-medium text-slate-300">Paylaş</span>
+      </button>
+    </div>
+
+    <!-- Links List -->
+    <div class="mt-5 space-y-2.5">
+      <a id="linkPhone" href="tel:+905526463844" class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 transition">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-400">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-400">Telefon</p>
+            <p id="displayPhone" class="text-sm font-semibold text-white">0552 646 38 44</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+      </a>
+
+      <a id="linkLinkedin" href="https://www.linkedin.com/in/yusuf-emre-ta%C5%9Fci-43780b278" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 transition">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-400">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-400">LinkedIn</p>
+            <p class="text-sm font-semibold text-white">Yusuf Emre Taşcı</p>
+          </div>
+        </div>
+        <i data-lucide="external-link" class="w-4 h-4 text-slate-500"></i>
+      </a>
+
+      <a id="linkInstagram" href="https://www.instagram.com/yusufemrettasci52/" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800/90 border border-slate-800 transition">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-pink-500/15 flex items-center justify-center text-pink-400">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-400">Instagram</p>
+            <p id="displayIg" class="text-sm font-semibold text-white">@yusufemrettasci52</p>
+          </div>
+        </div>
+        <i data-lucide="external-link" class="w-4 h-4 text-slate-500"></i>
+      </a>
+
+      <!-- IBAN Card -->
+      <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-400 shrink-0">
+              <i data-lucide="landmark" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-400">IBAN</p>
+              <p id="displayIban" class="text-xs font-mono font-semibold text-slate-100 break-all">TR63 0001 2009 6500 0001 0477 85</p>
+            </div>
+          </div>
+          <button id="copyIbanBtn" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sky-500/20 text-sky-400 text-xs font-semibold border border-slate-700 transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Kopyala
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-[11px] text-slate-500 mt-5">NFC Dijital Kartvizit</p>
+  </main>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-3xl p-6 max-w-xs w-full text-center relative">
+      <button id="closeQrBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h2 class="text-lg font-bold text-white mb-1">QR Kod</h2>
+      <p class="text-xs text-slate-400 mb-4">Kamerayla okutarak kartviziti aç</p>
+      <div id="qrcode" class="bg-white p-4 rounded-2xl inline-flex items-center justify-center mx-auto"></div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-3xl p-6 max-w-sm w-full relative max-h-[90vh] overflow-y-auto">
+      <button id="closeEditBtn" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h2 class="text-lg font-bold text-white mb-4">Bilgileri Düzenle</h2>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Profil Fotoğrafı Yükle</label>
+          <input id="editPhoto" type="file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sky-500/20 file:text-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ad Soyad</label>
+          <input id="editName" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Bölüm / Unvan</label>
+          <input id="editTitle" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Üniversite / Kurum</label>
+          <input id="editOrg" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Telefon (05xx...)</label>
+          <input id="editPhone" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Instagram Kullanıcı Adı</label>
+          <input id="editIg" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">LinkedIn URL</label>
+          <input id="editLinkedin" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">IBAN</label>
+          <input id="editIban" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+        <button id="saveEditBtn" class="w-full mt-2 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold transition">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-800 border border-slate-600 text-white text-xs font-medium shadow-xl opacity-0 pointer-events-none transition duration-300 z-50">
+    Kopyalandı!
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const defaultData = {
+      name: 'Yusuf Emre Taşcı',
+      title: 'Elektrik-Elektronik Mühendisliği',
+      org: 'Alanya Alaaddin Keykubat Üniversitesi',
+      phone: '05526463844',
+      phoneDisplay: '0552 646 38 44',
+      ig: 'yusufemrettasci52',
+      linkedin: 'https://www.linkedin.com/in/yusuf-emre-ta%C5%9Fci-43780b278',
+      iban: 'TR63 0001 2009 6500 0001 0477 85',
+      photo: ''
+    };
+
+    let data = { ...defaultData, ...JSON.parse(localStorage.getItem('nfc_card_data') || '{}') };
+
+    function render() {
+      document.getElementById('displayName').textContent = data.name;
+      document.getElementById('displayTitle').textContent = data.title;
+      document.getElementById('displayOrg').textContent = data.org;
+      document.getElementById('displayPhone').textContent = data.phoneDisplay || data.phone;
+      document.getElementById('displayIg').textContent = '@' + data.ig.replace('@', '');
+      document.getElementById('displayIban').textContent = data.iban;
+
+      const cleanTel = '+90' + data.phone.replace(/\D/g, '').replace(/^0/, '').replace(/^90/, '');
+      document.getElementById('quickCall').href = 'tel:' + cleanTel;
+      document.getElementById('linkPhone').href = 'tel:' + cleanTel;
+      document.getElementById('linkLinkedin').href = data.linkedin;
+      document.getElementById('linkInstagram').href = 'https://www.instagram.com/' + data.ig.replace('@', '') + '/';
+
+      if (data.photo) {
+        document.getElementById('avatarImg').src = data.photo;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2200);
+    }
+
+    document.getElementById('quickWa').addEventListener('click', () => {
+      const num = '90' + data.phone.replace(/\D/g, '').replace(/^0/, '').replace(/^90/, '');
+      window.open('https://wa.me/' + num, '_blank');
+    });
+
+    document.getElementById('copyIbanBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(data.iban);
+        showToast('IBAN kopyalandı!');
+      } catch {
+        showToast('IBAN seçilip kopyalanabilir.');
+      }
+    });
+
+    document.getElementById('saveVcfBtn').addEventListener('click', () => {
+      const cleanTel = '+90' + data.phone.replace(/\D/g, '').replace(/^0/, '').replace(/^90/, '');
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${data.name}`,
+        `ORG:${data.org}`,
+        `TITLE:${data.title}`,
+        `TEL;TYPE=CELL:${cleanTel}`,
+        `URL:${data.linkedin}`,
+        `NOTE:Instagram: @${data.ig.replace('@', '')} | IBAN: ${data.iban}`,
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${data.name.replace(/\s+/g, '_')}.vcf`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Rehber dosyası (.vcf) indirildi!');
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: data.name, text: `${data.name} - ${data.title}`, url: window.location.href });
+        } catch {}
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Bağlantı kopyalandı!');
+      }
+    });
+
+    const qrModal = document.getElementById('qrModal');
+    document.getElementById('openQrBtn').addEventListener('click', () => {
+      const box = document.getElementById('qrcode');
+      box.innerHTML = '';
+      new QRCode(box, { text: window.location.href, width: 180, height: 180 });
+      qrModal.classList.remove('hidden');
+      qrModal.classList.add('flex');
+    });
+    document.getElementById('closeQrBtn').addEventListener('click', () => {
+      qrModal.classList.add('hidden');
+      qrModal.classList.remove('flex');
+    });
+
+    const editModal = document.getElementById('editModal');
+    document.getElementById('openEditBtn').addEventListener('click', () => {
+      document.getElementById('editName').value = data.name;
+      document.getElementById('editTitle').value = data.title;
+      document.getElementById('editOrg').value = data.org;
+      document.getElementById('editPhone').value = data.phone;
+      document.getElementById('editIg').value = data.ig;
+      document.getElementById('editLinkedin').value = data.linkedin;
+      document.getElementById('editIban').value = data.iban;
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+    });
+    document.getElementById('closeEditBtn').addEventListener('click', () => {
+      editModal.classList.add('hidden');
+      editModal.classList.remove('flex');
+    });
+
+    document.getElementById('editPhoto').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { data.photo = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('saveEditBtn').addEventListener('click', () => {
+      data.name = document.getElementById('editName').value.trim() || defaultData.name;
+      data.title = document.getElementById('editTitle').value.trim() || defaultData.title;
+      data.org = document.getElementById('editOrg').value.trim() || defaultData.org;
+      data.phone = document.getElementById('editPhone').value.trim() || defaultData.phone;
+      data.phoneDisplay = data.phone;
+      data.ig = document.getElementById('editIg').value.trim() || defaultData.ig;
+      data.linkedin = document.getElementById('editLinkedin').value.trim() || defaultData.linkedin;
+      data.iban = document.getElementById('editIban').value.trim() || defaultData.iban;
+      localStorage.setItem('nfc_card_data', JSON.stringify(data));
+      render();
+      editModal.classList.add('hidden');
+      editModal.classList.remove('flex');
+      showToast('Bilgiler güncellendi!');
+    });
+
+    render();
+  </script>
+</body>
+</html>
